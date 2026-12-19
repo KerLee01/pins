@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="How a brand-new Pinterest account got 325,000 views and 870 clicks in under a month, and how Ker Shuen Lee can do the same for your shop.">
+<style>*,*::before,*::after{box-sizing:border-box}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>24 Bisous on Pinterest</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600&family=Figtree:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: the 24 Bisous site's own language. Full-width bands alternate paper and blush, joined by the site's wavy edge; pins sit in straight framed rows and key numbers get a pink highlighter. Light theme only, by choice. */
+:root {
+  color-scheme: light;
+  --paper: #fff8f9;
+  --blush-soft: #fdeef1;
+  --paper-deep: #fde8ec;
+  --gingham: rgba(212, 85, 115, 0.06);
+  --card: #ffffff;
+  --ink: #3d1a24;
+  --text: #6a4a55;
+  --wine-deep: #a8244c;
+  --wine: #d45573;
+  --marker: #fbd3da;
+  --line: #f3d9df;
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-body: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --wave-h: clamp(40px, 4.4vw, 64px);
+  --band-pad: clamp(44px, 5.5vw, 68px);
+  --shadow: 0 1px 2px rgba(90, 30, 50, 0.06), 0 16px 36px -20px rgba(120, 40, 70, 0.35);
+}
+html { scroll-behavior: smooth; }
+body {
+  background: var(--paper); color: var(--text);
+  font-family: var(--font-body); font-size: 18px; line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+.wrap {
+  max-width: 1040px; margin: 0 auto;
+  padding-left: max(20px, env(safe-area-inset-left, 0px));
+  padding-right: max(20px, env(safe-area-inset-right, 0px));
+}
+h1, h2, h3 { font-family: var(--font-display); color: var(--ink); text-wrap: balance; margin: 0; font-weight: 700; }
+h1 { font-size: clamp(2.6rem, 6.6vw, 4.4rem); line-height: 1.06; letter-spacing: -0.02em; }
+h2 { font-size: clamp(2rem, 4.2vw, 2.75rem); line-height: 1.14; letter-spacing: -0.015em; }
+h3 { font-size: 1.22rem; line-height: 1.3; font-weight: 600; }
+h1 em, h2 em { font-style: italic; font-weight: 600; color: var(--wine-deep); }
+p { margin: 0; text-wrap: pretty; }
+strong { color: var(--ink); font-weight: 700; }
+
+/* Highlighter stroke for key numbers */
+mark { color: var(--ink); font-weight: 700; background: none; padding: 0; }
+/* The one comparison that should jump out */
+.pop {
+  font-family: var(--font-display); font-style: italic; font-weight: 700;
+  font-size: 1.3em; line-height: 1; color: var(--wine-deep); white-space: nowrap;
+}
+/* Soft low underline for the starting conditions, quieter than the number highlights */
+.soft-underline { color: var(--ink); font-weight: 600; }
+.big-num {
+  font-style: normal; font-weight: 700; color: var(--wine-deep); font-size: 1.35em; line-height: 1;
+}
+.eyebrow {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-size: 0.8rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--wine-deep);
+}
+.eyebrow::before { content: ""; width: 22px; height: 2px; border-radius: 2px; background: var(--wine); }
+.intro { display: flex; flex-direction: column; gap: 16px; max-width: 42rem; }
+
+/* Bands joined by the site's wave */
+.band { position: relative; padding-block: var(--band-pad) calc(var(--band-pad) + var(--wave-h)); }
+.band.last { padding-bottom: 0; }
+.paper { background: var(--paper); }
+.blush { background: var(--blush-soft); }
+.deep { background: var(--paper-deep); }
+.wave {
+  position: absolute; left: 0; right: 0; bottom: -1px; width: 100%; height: var(--wave-h); display: block;
+  pointer-events: none;
+}
+.wave.flip { transform: scaleX(-1); }
+.wave path { fill: var(--next); }
+
+/* Opening on gingham paper */
+.opening {
+  background-color: var(--paper);
+  padding-top: clamp(56px, 9vw, 104px);
+  overflow: hidden;
+}
+/* Gingham fades out before the wave, so the wave meets plain paper */
+.opening::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background-image:
+    repeating-linear-gradient(0deg, var(--gingham) 0 22px, transparent 22px 44px),
+    repeating-linear-gradient(90deg, var(--gingham) 0 22px, transparent 22px 44px);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0.55) 45%, transparent 82%);
+  mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0.55) 45%, transparent 82%);
+}
+.blob { position: absolute; pointer-events: none; }
+.blob-a { top: -140px; right: -180px; width: min(560px, 80vw); opacity: 0.6; }
+.blob-b { bottom: 40px; left: -220px; width: min(420px, 60vw); opacity: 0.5; }
+.opening .wrap { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 26px; }
+.opening .wave { z-index: 1; }
+.lede { font-size: 1.2rem; max-width: 38rem; }
+.facts { display: flex; flex-wrap: wrap; gap: 18px 44px; margin-top: 6px; }
+.fact { display: flex; flex-direction: column; gap: 2px; font-size: 0.98rem; color: var(--text); }
+.fact b { font-family: var(--font-display); font-size: 1.7rem; line-height: 1.15; color: var(--wine-deep); font-weight: 700; }
+.fact b::before { content: "\2665"; font-size: 0.55em; color: var(--wine); margin-right: 0.45em; vertical-align: 0.28em; }
+.ad-note { font-size: 0.95rem; color: var(--text); max-width: 38rem; }
+
+/* Results */
+.stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 36px; }
+.stat {
+  background: var(--card); border-radius: 20px; padding: 26px 22px; box-shadow: var(--shadow);
+  display: flex; flex-direction: column; gap: 10px;
+}
+.stat b {
+  font-family: var(--font-display); font-weight: 700; font-size: clamp(2.3rem, 4.6vw, 3.2rem);
+  line-height: 1; color: var(--wine-deep); font-variant-numeric: lining-nums tabular-nums;
+}
+.stat span { font-size: 0.98rem; line-height: 1.45; }
+.source { margin-top: 18px; font-size: 0.9rem; max-width: 48rem; }
+
+/* Comparison with typical new accounts: three small bar charts, each on its own scale */
+.compare {
+  margin-top: 40px; background: var(--card); border-radius: 24px; box-shadow: var(--shadow);
+  padding: clamp(24px, 4vw, 40px); display: flex; flex-direction: column; gap: 28px;
+}
+.compare-head { display: flex; flex-direction: column; gap: 8px; max-width: 44rem; }
+.compare-head h3 { font-size: clamp(1.4rem, 2.6vw, 1.75rem); }
+.compare-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 28px 40px; }
+.chart { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.chart h4 { margin: 0; font-family: var(--font-body); font-size: 0.82rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--wine-deep); }
+.row { display: flex; flex-direction: column; gap: 6px; }
+.row-label { display: flex; justify-content: space-between; gap: 12px; font-size: 0.95rem; color: var(--text); }
+.row-label b { color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.row.mine .row-label { color: var(--ink); font-weight: 600; }
+.track { position: relative; height: 14px; border-radius: 0 4px 4px 0; background: var(--blush-soft); }
+.bar { position: absolute; left: 0; top: 0; bottom: 0; min-width: 4px; border-radius: 0 4px 4px 0; background: #cf6f8c; }
+.row.mine .bar { background: var(--wine-deep); }
+.bar::after {
+  content: attr(data-tip); position: absolute; left: 0; bottom: calc(100% + 8px); white-space: nowrap;
+  background: var(--ink); color: #ffffff; font-size: 0.82rem; padding: 4px 10px; border-radius: 8px;
+  opacity: 0; transform: translateY(4px); transition: opacity 150ms ease, transform 150ms ease; pointer-events: none;
+}
+.track:hover .bar::after { opacity: 1; transform: none; }
+.chart .cite { font-size: 0.82rem; color: var(--text); }
+.chart .cite a { color: var(--wine-deep); }
+.compare-foot { font-size: 0.92rem; max-width: 46rem; }
+
+/* Framed pins */
+.frame {
+  background: var(--card); padding: 10px; border-radius: 18px; box-shadow: var(--shadow);
+  transition: transform 400ms cubic-bezier(.2,.7,.2,1);
+}
+.frame img { width: 100%; aspect-ratio: 2 / 3; object-fit: cover; border-radius: 10px; display: block; background: var(--blush-soft); }
+figure:hover .frame { transform: translateY(-6px); }
+
+.gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: clamp(16px, 3vw, 32px); margin-top: 44px; }
+.pin { margin: 0; display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.pin figcaption { display: flex; flex-direction: column; gap: 6px; }
+.pin .clicks { font-family: var(--font-display); font-weight: 700; font-size: 1.9rem; line-height: 1; color: var(--wine-deep); font-variant-numeric: tabular-nums; }
+.pin .clicks small { font-family: var(--font-body); font-size: 1rem; font-weight: 600; color: var(--ink); margin-left: 4px; }
+.pin .meta { font-size: 0.95rem; }
+.pin .note { font-size: 0.88rem; font-style: italic; }
+
+/* Lessons */
+.lesson {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(28px, 6vw, 72px); align-items: center; margin-top: 52px;
+}
+.lesson + .lesson { margin-top: clamp(56px, 8vw, 88px); }
+.lesson.flip .lesson-text { order: 2; }
+.lesson-text { display: flex; flex-direction: column; gap: 14px; }
+.verdict {
+  display: flex; align-items: center; gap: 10px;
+  font-family: var(--font-display); font-style: italic; font-weight: 600; font-size: 1.4rem; line-height: 1.2;
+}
+.verdict svg { width: 28px; height: 28px; flex: none; }
+.verdict.good { color: var(--wine-deep); }
+.verdict.bad { color: var(--text); }
+.duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.duo figure { margin: 0; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.duo figcaption { font-size: 0.92rem; }
+.lesson.flip .frame img { filter: saturate(0.75); }
+
+/* Process */
+.steps { list-style: none; margin: 44px 0 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; }
+.steps li { background: var(--card); border-radius: 20px; padding: 22px 18px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.steps .n {
+  width: 2.4rem; height: 2.4rem; border-radius: 50%; display: grid; place-items: center;
+  background: var(--wine); color: #ffffff; font-family: var(--font-display); font-weight: 700; font-size: 1.1rem;
+  box-shadow: 0 6px 14px -8px var(--wine-deep);
+}
+.steps h3 { font-size: 1.08rem; }
+.steps p { font-size: 0.95rem; line-height: 1.55; }
+
+/* Closing */
+.closing .wrap { display: flex; flex-direction: column; gap: 18px; align-items: flex-start; }
+.closing p { max-width: 36rem; }
+.handle { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.25rem, 3.4vw, 1.6rem); color: var(--ink); user-select: all; overflow-wrap: anywhere; }
+/* Email card in the 24 Bisous site's style: white, wine outline, offset shadow */
+.email-card {
+  display: inline-flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; max-width: 100%;
+  background: var(--card); border: 2px solid var(--wine-deep); border-radius: 18px;
+  padding: 10px 10px 10px 22px; box-shadow: 5px 5px 0 var(--wine-deep); margin-top: 6px;
+}
+.copy-btn {
+  display: inline-flex; align-items: center; gap: 8px; border: 0; cursor: pointer;
+  font: inherit; font-size: 0.95rem; font-weight: 700; color: #ffffff; background: var(--wine-deep);
+  padding: 10px 16px; border-radius: 12px; transition: background 150ms ease, transform 150ms ease;
+}
+.copy-btn:hover { background: #8e1c3f; }
+.copy-btn:active { transform: translateY(1px); }
+.copy-btn:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.copy-btn svg { width: 18px; height: 18px; flex: none; }
+.copy-btn .icon-check { display: none; }
+.copy-btn.is-copied { background: var(--wine); }
+.copy-btn.is-copied .icon-copy { display: none; }
+.copy-btn.is-copied .icon-check { display: block; }
+.text-link { color: var(--wine-deep); font-weight: 600; text-underline-offset: 0.2em; }
+.text-link:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; border-radius: 4px; }
+.button {
+  display: inline-block; margin-top: 4px; background: var(--wine-deep); color: #ffffff; text-decoration: none; font-weight: 700;
+  padding: 15px 28px; border-radius: 999px; transition: transform 200ms ease, box-shadow 200ms ease;
+}
+.button:hover { transform: translateY(-2px); box-shadow: 0 12px 24px -14px var(--wine-deep); }
+.button:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+footer { padding-block: clamp(56px, 8vw, 88px) 40px; font-size: 0.88rem; }
+
+@keyframes rise { from { transform: translateY(12px); } to { transform: none; } }
+.opening .wrap > * { animation: rise 650ms cubic-bezier(.2,.7,.2,1) both; }
+.opening .wrap > *:nth-child(2) { animation-delay: 60ms; }
+.opening .wrap > *:nth-child(3) { animation-delay: 120ms; }
+.opening .wrap > *:nth-child(4) { animation-delay: 180ms; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  html { scroll-behavior: auto; }
+}
+
+@media (max-width: 900px) {
+  .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .lesson { grid-template-columns: minmax(0, 1fr); }
+  .lesson.flip .lesson-text { order: 0; }
+}
+@media (max-width: 460px) {
+  .steps { grid-template-columns: minmax(0, 1fr); }
+}
+</style>
+</head>
+<body>
+
+<main>
+  <header class="band opening" style="--next: var(--blush-soft)">
+    <svg class="blob blob-a" viewBox="0 0 200 200" aria-hidden="true"><path fill="#fbd3da" d="M44.7 -58.9C57.6 -48.6 67.4 -34.6 71.6 -18.8 75.8 -3 74.4 14.6 66.9 28.6 59.4 42.6 45.8 53 30.9 60.8 16 68.6 -0.2 73.8 -16.9 71.6 -33.6 69.4 -50.8 59.8 -61.6 45.3 -72.4 30.8 -76.8 11.4 -73.4 -6.2 -70 -23.8 -58.8 -39.6 -44.6 -50 -30.4 -60.4 -15.2 -65.4 0.5 -66.1 16.2 -66.8 31.8 -69.2 44.7 -58.9Z" transform="translate(100 100)"/></svg>
+    <svg class="blob blob-b" viewBox="0 0 200 200" aria-hidden="true"><path fill="#ffe4d6" d="M44.7 -58.9C57.6 -48.6 67.4 -34.6 71.6 -18.8 75.8 -3 74.4 14.6 66.9 28.6 59.4 42.6 45.8 53 30.9 60.8 16 68.6 -0.2 73.8 -16.9 71.6 -33.6 69.4 -50.8 59.8 -61.6 45.3 -72.4 30.8 -76.8 11.4 -73.4 -6.2 -70 -23.8 -58.8 -39.6 -44.6 -50 -30.4 -60.4 -15.2 -65.4 0.5 -66.1 16.2 -66.8 31.8 -69.2 44.7 -58.9Z" transform="translate(100 100) rotate(140)"/></svg>
+    <div class="wrap">
+      <div class="eyebrow">Pinterest case study · 24 Bisous</div>
+      <h1>325,000 views in <em>under a month,</em> from a brand-new account.</h1>
+      <p class="lede">24 Bisous is my own product, a personalised digital advent calendar. I started its Pinterest in late November 2026 <span class="soft-underline">from zero, with no followers and no ad budget</span>. In less than four weeks, <mark>34 pins</mark> brought <mark>870 clicks</mark> to the website.</p>
+      <div class="facts">
+        <span class="fact"><b>Under 4 weeks</b>from the first pin</span>
+        <span class="fact"><b>0 followers</b>at the start</span>
+        <span class="fact"><b>94%</b>of all views were organic</span>
+      </div>
+      <p class="ad-note">The only ad was a single €10 test, which brought about 90 of the 870 clicks. Everything else came from the pins on their own.</p>
+    </div>
+    <svg class="wave" viewBox="0 0 1440 64" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 C 180 8, 360 8, 540 32 S 900 64, 1080 36 S 1350 10, 1440 28 V64 H0 Z"/></svg>
+  </header>
+
+  <section class="band blush" style="--next: var(--paper)" aria-labelledby="results">
+    <div class="wrap">
+      <div class="intro">
+        <div class="eyebrow">The results</div>
+        <h2 id="results">What <em>less than a month</em> of pinning did</h2>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>325K</b><span>times the pins were <strong>shown</strong></span></div>
+        <div class="stat"><b>870</b><span><strong>clicks</strong> through to the website</span></div>
+        <div class="stat"><b>641</b><span><strong>saves</strong> to people's own boards</span></div>
+        <div class="stat"><b>235</b><span><strong>calendars started</strong> in the first week</span></div>
+      </div>
+      <p class="source">From Pinterest Analytics as of 19 December 2026 and the site's own records. All pins were organic, apart from one €10 test ad that brought about 90 of the 870 clicks.</p>
+
+      <div class="compare" aria-labelledby="compare-title">
+        <div class="compare-head">
+          <h3 id="compare-title">How this compares with a typical new account</h3>
+          <p>A brand-new Pinterest account usually gets <mark>1,000 to 10,000 views</mark> in its first month. 24 Bisous got <mark>325,000</mark>, <span class="pop">more than 30 times</span> the top of that range.</p>
+        </div>
+        <div class="compare-grid">
+          <div class="chart">
+            <h4>Views in the first month</h4>
+            <div class="row"><div class="row-label"><span>Typical new account</span><b>1,000–10,000</b></div><div class="track"><div class="bar" style="width: 3.08%" data-tip="Up to 10,000 views"></div></div></div>
+            <div class="row mine"><div class="row-label"><span>24 Bisous</span><b>325,000</b></div><div class="track"><div class="bar" style="width: 100%" data-tip="325,000 views"></div></div></div>
+            <p class="cite">Typical range: <a href="https://socialrails.com/blog/what-are-pinterest-impressions" target="_blank" rel="noopener">SocialRails</a>, <a href="https://madpinmedia.com/what-is-a-good-number-of-impressions-on-pinterest/" target="_blank" rel="noopener">Madpin Media</a></p>
+          </div>
+          <div class="chart">
+            <h4>Clicks to the website in 30 days</h4>
+            <div class="row"><div class="row-label"><span>A new account, case study</span><b>62</b></div><div class="track"><div class="bar" style="width: 7.13%" data-tip="62 clicks"></div></div></div>
+            <div class="row mine"><div class="row-label"><span>24 Bisous</span><b>870</b></div><div class="track"><div class="bar" style="width: 100%" data-tip="870 clicks"></div></div></div>
+            <p class="cite">Case study: <a href="https://pinboostr.com/case-studies/pinterest-case-study-new-account-outbound-clicks/" target="_blank" rel="noopener">Pinboostr</a></p>
+          </div>
+          <div class="chart">
+            <h4>Views per pin in its first 30 days</h4>
+            <div class="row"><div class="row-label"><span>Typical pin, small account</span><b>200–500</b></div><div class="track"><div class="bar" style="width: 5.23%" data-tip="Up to 500 views"></div></div></div>
+            <div class="row mine"><div class="row-label"><span>24 Bisous, average pin</span><b>~9,600</b></div><div class="track"><div class="bar" style="width: 100%" data-tip="About 9,600 views (325,000 ÷ 34 pins)"></div></div></div>
+            <p class="cite">Typical range: <a href="https://gensumo.com/research/pinterest-marketing-benchmarks-report/" target="_blank" rel="noopener">GenSumo benchmarks</a></p>
+          </div>
+        </div>
+        <p class="compare-foot">Pinterest doesn't publish official averages, so these figures come from Pinterest marketing guides and case studies. Advent calendars are also a popular search in November, which helped.</p>
+      </div>
+    </div>
+    <svg class="wave flip" viewBox="0 0 1440 64" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 C 180 8, 360 8, 540 32 S 900 64, 1080 36 S 1350 10, 1440 28 V64 H0 Z"/></svg>
+  </section>
+
+  <section class="band paper" style="--next: var(--blush-soft)" aria-labelledby="top">
+    <div class="wrap">
+      <div class="intro">
+        <div class="eyebrow">The pins that did the work</div>
+        <h2 id="top">Three pins brought <span class="big-num">83%</span> of the clicks</h2>
+        <p>On Pinterest a few pins usually carry an account. These three were shown to the most people and sent <mark>726 of the 870 clicks</mark>.</p>
+      </div>
+      <div class="gallery">
+        <figure class="pin">
+          <div class="frame"><img src="img/pin-girlfriend.jpg" alt="A pink grid advent calendar titled 'Camille made this for Sacha', decorated with hearts and a star" loading="lazy"></div>
+          <figcaption>
+            <span class="clicks">303<small>clicks</small></span>
+            <h3>Pink calendar for a girlfriend</h3>
+            <span class="meta">About 100K views</span>
+          </figcaption>
+        </figure>
+        <figure class="pin">
+          <div class="frame"><img src="img/pin-coquette.jpg" alt="A coquette advent calendar in pink gingham and green, decorated with ribbon bows" loading="lazy"></div>
+          <figcaption>
+            <span class="clicks">239<small>clicks</small></span>
+            <h3>Coquette pink ribbons</h3>
+            <span class="meta">About 146K views · <mark>300 saves</mark></span>
+          </figcaption>
+        </figure>
+        <figure class="pin">
+          <div class="frame"><img src="img/pin-maker.jpg" alt="Headline 'Make Your Own Aesthetic Digital Advent Calendar' above four calendar themes" loading="lazy"></div>
+          <figcaption>
+            <span class="clicks">184<small>clicks</small></span>
+            <h3>Calendar maker, six themes</h3>
+            <span class="meta">About 19K views</span>
+            <span class="note">Includes the €10 ad test</span>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+    <svg class="wave" viewBox="0 0 1440 64" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 C 180 8, 360 8, 540 32 S 900 64, 1080 36 S 1350 10, 1440 28 V64 H0 Z"/></svg>
+  </section>
+
+  <section class="band blush" style="--next: var(--paper)" aria-labelledby="learned">
+    <div class="wrap">
+      <div class="intro">
+        <div class="eyebrow">What I learned</div>
+        <h2 id="learned">The product sells the pin. <em>Timing</em> decides who sees it.</h2>
+      </div>
+
+      <div class="lesson">
+        <div class="lesson-text">
+          <span class="verdict good"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C6.5 16.8 3 13.6 3 9.6 3 7 5 5 7.5 5c1.8 0 3.4 1 4.5 2.6C13.1 6 14.7 5 16.5 5 19 5 21 7 21 9.6c0 4-3.5 7.2-9 11.4z" fill="#d45573"/></svg>What worked</span>
+          <h3>One big product image, strong colour and almost no text</h3>
+          <p>Pins that simply showed the calendar, filling the whole frame, were shown and clicked the most. A clear angle helped too: the long-distance couples pin found <mark>its own audience</mark>.</p>
+        </div>
+        <div class="duo">
+          <figure><div class="frame"><img src="img/pin-starry.jpg" alt="Full-frame navy starry night calendar pin" loading="lazy"></div><figcaption><strong>39 clicks</strong> · Starry night</figcaption></figure>
+          <figure><div class="frame"><img src="img/pin-ldr.jpg" alt="Long-distance couples calendar pin with a reply notification" loading="lazy"></div><figcaption><strong>28 clicks</strong> · Long distance</figcaption></figure>
+        </div>
+      </div>
+
+      <div class="lesson flip">
+        <div class="lesson-text">
+          <span class="verdict bad"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9 9l6 6M15 9l-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>What didn't</span>
+          <h3>Busy collages, and pins posted after the peak</h3>
+          <p>Lots of small thumbnails are hard to read in a fast feed. And Pinterest takes weeks to start showing a new pin, so the December "last-minute" pins got <mark>almost no clicks</mark>. Seasonal pins should go up a month or more before the date.</p>
+        </div>
+        <div class="duo">
+          <figure><div class="frame"><img src="img/pin-collage.jpg" alt="Pin with a headline over a grid of many small calendar themes" loading="lazy"></div><figcaption><strong>1 click</strong> · Theme collage</figcaption></figure>
+          <figure><div class="frame"><img src="img/pin-late.jpg" alt="Pin titled 'Late for Advent? Try 12 Doors', posted in mid-December" loading="lazy"></div><figcaption><strong>0 clicks</strong> · Posted mid-December</figcaption></figure>
+        </div>
+      </div>
+    </div>
+    <svg class="wave flip" viewBox="0 0 1440 64" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 C 180 8, 360 8, 540 32 S 900 64, 1080 36 S 1350 10, 1440 28 V64 H0 Z"/></svg>
+  </section>
+
+  <section class="band paper" style="--next: var(--paper-deep)" aria-labelledby="how">
+    <div class="wrap">
+      <div class="intro">
+        <div class="eyebrow">How I'd work on your shop</div>
+        <h2 id="how">One month on Pinterest, <em>step by step</em></h2>
+      </div>
+      <ol class="steps">
+        <li><span class="n">1</span><h3>Find what buyers search</h3><p>Pinterest Trends shows the exact phrases people type, like "digital advent calendar for girlfriend".</p></li>
+        <li><span class="n">2</span><h3>Design around your product</h3><p>Full-frame images of what you sell, in your shop's own style.</p></li>
+        <li><span class="n">3</span><h3>Write words that get found</h3><p>Every title and description uses your buyers' keywords and links to the right listing.</p></li>
+        <li><span class="n">4</span><h3>Post ahead of the season</h3><p>Five to seven pins a week, well before the holidays you sell for.</p></li>
+        <li><span class="n">5</span><h3>Report and repeat</h3><p>A short monthly summary of what brought visitors, and more of it next month.</p></li>
+      </ol>
+    </div>
+    <svg class="wave" viewBox="0 0 1440 64" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 C 180 8, 360 8, 540 32 S 900 64, 1080 36 S 1350 10, 1440 28 V64 H0 Z"/></svg>
+  </section>
+
+  <section class="band deep last closing" aria-labelledby="contact">
+    <div class="wrap">
+      <div class="eyebrow">Let's try it on your shop</div>
+      <h2 id="contact">Want pins like these <em>for your products?</em></h2>
+      <p>Email me and I'll make <strong>three free sample designs</strong> for one of your products, so you can see how your pins would look before deciding anything.</p>
+      <div class="email-card">
+        <span class="handle" id="email">shuenlee.work@gmail.com</span>
+        <button class="copy-btn" type="button" id="copy-email">
+          <svg class="icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="3"/><path d="M5 15V6a3 3 0 0 1 3-3h9"/></svg>
+          <svg class="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+          <span class="copy-label">Copy</span>
+        </button>
+      </div>
+      <a class="text-link" href="https://www.pinterest.com/24bisous/" target="_blank" rel="noopener">See the 24 Bisous Pinterest account</a>
+    </div>
+    <footer><div class="wrap">Ker Shuen Lee · Pinterest for small shops · Figures from the 24 Bisous Pinterest account, November–December 2026.</div></footer>
+  </section>
+</main>
+
+<script>
+  document.getElementById("copy-email").addEventListener("click", function () {
+    var btn = this;
+    var label = btn.querySelector(".copy-label");
+    var emailEl = document.getElementById("email");
+    function done() {
+      btn.classList.add("is-copied");
+      label.textContent = "Copied";
+      setTimeout(function () { btn.classList.remove("is-copied"); label.textContent = "Copy"; }, 1800);
+    }
+    function selectInstead() {
+      var range = document.createRange();
+      range.selectNodeContents(emailEl);
+      var sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+      label.textContent = "Selected";
+    }
+    try {
+      navigator.clipboard.writeText(emailEl.textContent).then(done, selectInstead);
+    } catch (e) {
+      selectInstead();
+    }
+  });
+</script>
+
+</body>
+</html>
